@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Marcus Reid — Certified Life & Purpose Coach. Coaching that meets you where you are."/>
+<title>Marcus Reid | Life & Purpose Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   RESET & VARIABLES
+============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;}
+body.modal-open{overflow:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:var(--sans);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+
+:root{
+  --bg:       #faf8f5;
+  --bg-alt:   #f5efe8;
+  --white:    #ffffff;
+  --text:     #2d2622;
+  --muted:    #7a6e68;
+  --faint:    #a89e98;
+  --accent:   #d4836b;
+  --accent-d: #b86a54;
+  --accent-l: #faeee9;
+  --accent-ll:#fff5f2;
+  --lav:      #9b8ec4;
+  --lav-l:    #ede9f8;
+  --gold:     #d4b896;
+  --gold-l:   #f5ede0;
+  --border:   rgba(45,38,34,.08);
+  --shadow-s: 0 2px 12px rgba(45,38,34,.06);
+  --shadow-m: 0 6px 28px rgba(45,38,34,.10);
+  --shadow-l: 0 16px 48px rgba(45,38,34,.13);
+  --r-sm:     8px;
+  --r-md:     16px;
+  --r-lg:     24px;
+  --serif:    'Fraunces','Georgia',serif;
+  --sans:     'Plus Jakarta Sans',system-ui,sans-serif;
+  --ease-spring: cubic-bezier(.22,.68,0,1.2);
+  --pad:      120px;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;}
+h1{font-size:clamp(2.4rem,5.5vw,3.8rem);font-weight:700;}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:600;}
+h3{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:600;}
+p{font-size:1.05rem;color:var(--muted);}
+.lbl{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:14px;}
+.container{max-width:1180px;margin:0 auto;padding:0 36px;}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:var(--r-sm);font-size:.92rem;font-weight:500;cursor:pointer;border:2px solid transparent;transition:all .25s ease;}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent-d);border-color:var(--accent-d);transform:translateY(-2px);box-shadow:0 6px 22px rgba(212,131,107,.35);}
+.btn-outline{background:transparent;color:var(--accent);border-color:var(--accent);}
+.btn-outline:hover{background:var(--accent);color:#fff;transform:translateY(-2px);}
+.btn-lg{padding:17px 38px;font-size:1rem;}
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* ============================================================
+   WELCOME MODAL — GLASSMORPHISM
+============================================================ */
+#modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;animation:fadeBack .4s ease .1s forwards;
+}
+#modal-overlay.hiding{animation:fadeBackOut .35s ease forwards;}
+#modal-overlay.gone{display:none;}
+
+/* Gradient blobs */
+.modal-bg{
+  position:absolute;inset:0;overflow:hidden;
+  background:linear-gradient(135deg,#f5f0fa 0%,#faeee9 50%,#f5ede0 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:blobFloat 9s ease-in-out infinite alternate;}
+.blob-1{width:350px;height:350px;background:rgba(155,142,196,.45);top:-80px;left:-60px;}
+.blob-2{width:280px;height:280px;background:rgba(212,131,107,.38);bottom:-60px;right:-40px;animation-delay:-4s;}
+.blob-3{width:200px;height:200px;background:rgba(212,184,150,.35);top:35%;left:40%;animation-delay:-2s;}
+@keyframes blobFloat{from{transform:translate(0,0) scale(1);}to{transform:translate(15px,-18px) scale(1.08);}}
+
+.modal-card{
+  position:relative;z-index:1;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:var(--r-lg);
+  max-width:540px;width:100%;
+  box-shadow:var(--shadow-l);
+  transform:translateY(36px) scale(.97);
+  animation:cardUp .52s var(--ease-spring) .25s forwards;
+  overflow:hidden;
+}
+@keyframes fadeBack{to{opacity:1;}}
+@keyframes fadeBackOut{to{opacity:0;}}
+@keyframes cardUp{to{transform:translateY(0) scale(1);opacity:1;}}
+
+/* Video area */
+.modal-video{
+  position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,#2d1f18,#1a1208);
+  cursor:pointer;
+}
+.modal-video::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://picsum.photos/seed/marcus-welcome/540/303') center/cover;
+  opacity:.22;filter:sepia(.4);
+}
+.modal-play-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.modal-play-btn{
+  width:68px;height:68px;border-radius:50%;
+  background:var(--accent);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform .3s,box-shadow .3s;
+  animation:playPulse 2.6s ease infinite;
+}
+.modal-play-btn:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(212,131,107,.5);}
+@keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,131,107,.5);}60%{box-shadow:0 0 0 18px rgba(212,131,107,0);}}
+.modal-video-label{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.7);}
+.modal-video-hint{font-size:.7rem;letter-spacing:.18em;color:rgba(255,255,255,.35);}
+.modal-video-skip{position:absolute;top:12px;right:14px;background:rgba(0,0,0,.3);border:none;border-radius:50px;padding:5px 12px;font-size:.72rem;color:rgba(255,255,255,.6);cursor:pointer;transition:all .2s;z-index:2;}
+.modal-video-skip:hover{background:rgba(0,0,0,.5);color:#fff;}
+
+.modal-body{padding:30px 34px 34px;text-align:center;}
+.modal-divider{width:36px;height:2px;background:var(--gold);margin:0 auto 18px;border-radius:2px;}
+.modal-body h2{font-size:1.5rem;color:var(--text);margin-bottom:8px;}
+.modal-body p{font-size:.93rem;color:var(--muted);margin-bottom:26px;max-width:360px;margin-left:auto;margin-right:auto;}
+.modal-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ============================================================
+   NAV
+============================================================ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:22px 0;transition:all .4s ease;}
+#nav.scrolled{background:rgba(250,248,245,.95);backdrop-filter:blur(14px);padding:14px 0;box-shadow:0 1px 0 var(--border);}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--text);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--muted);transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{margin-left:8px;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mob-nav{display:none;position:fixed;top:0;right:0;width:min(300px,82vw);height:100vh;background:var(--white);box-shadow:-8px 0 40px rgba(0,0,0,.1);z-index:899;padding:90px 36px 36px;flex-direction:column;gap:20px;transform:translateX(100%);transition:transform .4s var(--ease-spring);}
+.mob-nav.open{transform:none;}
+.mob-nav a{font-size:1.1rem;font-weight:500;color:var(--text);padding:10px 0;border-bottom:1px solid var(--border);}
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:898;}
+.mob-overlay.show{display:block;}
+.mob-sticky{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 18px;background:var(--white);border-top:1px solid var(--border);z-index:890;}
+.mob-sticky .btn{width:100%;justify-content:center;}
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;background:var(--bg);position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;top:-140px;right:-140px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(212,131,107,.12) 0%,transparent 70%);}
+#hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(155,142,196,.09) 0%,transparent 70%);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.hero-text{position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-l);border:1px solid rgba(212,131,107,.22);border-radius:50px;padding:7px 16px;font-size:.8rem;font-weight:600;color:var(--accent-d);margin-bottom:24px;}
+.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-h1{color:var(--text);margin-bottom:18px;}
+.hero-h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:1.1rem;max-width:460px;line-height:1.78;margin-bottom:34px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;}
+.hero-trust{display:flex;flex-wrap:wrap;gap:22px;}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;color:var(--muted);}
+.trust-check{width:20px;height:20px;border-radius:50%;background:var(--accent-l);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;}
+
+/* Hero image placeholder */
+.hero-img-wrap{position:relative;z-index:1;}
+.hero-img{width:100%;aspect-ratio:4/5;border-radius:28px 80px 28px 80px;background:url('https://picsum.photos/seed/marcus-coach/600/750') center/cover;box-shadow:var(--shadow-l);overflow:hidden;}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(212,131,107,.08),transparent 50%);}
+.hero-float-badge{position:absolute;bottom:-18px;left:-20px;background:var(--white);border-radius:var(--r-md);padding:14px 18px;box-shadow:var(--shadow-m);display:flex;align-items:center;gap:10px;animation:floatBadge 4s ease infinite;}
+@keyframes floatBadge{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.badge-icon{width:40px;height:40px;border-radius:50%;background:var(--accent-l);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.badge-text strong{display:block;font-size:1rem;color:var(--text);font-weight:600;}
+.badge-text span{font-size:.78rem;color:var(--muted);}
+.hero-stat-badge{position:absolute;top:28px;right:-20px;background:var(--white);border-radius:var(--r-md);padding:14px 18px;box-shadow:var(--shadow-m);text-align:center;}
+.hero-stat-badge .n{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1;}
+.hero-stat-badge .l{font-size:.7rem;color:var(--muted);margin-top:2px;}
+
+/* ============================================================
+   TRUST BAR
+============================================================ */
+#trust{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:36px 0;}
+.trust-bar{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:16px;}
+.t-stat{text-align:center;}
+.t-stat .n{font-family:var(--serif);font-size:2.1rem;font-weight:700;color:var(--text);}
+.t-stat .n span{color:var(--accent);}
+.t-stat p{font-size:.82rem;color:var(--muted);margin-top:2px;}
+.t-div{width:1px;height:44px;background:var(--border);}
+
+/* ============================================================
+   QUIZ SECTION
+============================================================ */
+#quiz{
+  padding:var(--pad) 0;
+  background:linear-gradient(135deg,#ede9f8 0%,#faeee9 60%,#f5ede0 100%);
+  position:relative;overflow:hidden;
+}
+#quiz::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(155,142,196,.12);filter:blur(60px);}
+.quiz-header{text-align:center;margin-bottom:52px;}
+.quiz-header h2{color:var(--text);margin-bottom:12px;}
+.quiz-header .lbl{color:var(--lav);}
+.quiz-header p{max-width:520px;margin:0 auto;}
+
+.quiz-box{
+  max-width:680px;margin:0 auto;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-l);
+  padding:44px 48px;
+  position:relative;z-index:1;
+}
+
+/* Progress */
+.quiz-prog-wrap{margin-bottom:32px;}
+.quiz-prog-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--lav));border-radius:2px;transition:width .4s ease;width:20%;}
+.quiz-prog-label{display:flex;justify-content:space-between;margin-top:8px;font-size:.75rem;color:var(--faint);}
+
+/* Stage */
+.quiz-stage{position:relative;min-height:260px;}
+.q-panel{display:none;}
+.q-panel.active{display:block;}
+.q-panel.slide-in{animation:qSlideIn .38s ease-out forwards;}
+.q-panel.slide-out{animation:qSlideOut .3s ease-in forwards;}
+@keyframes qSlideIn{from{transform:translateX(60px);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes qSlideOut{from{transform:none;opacity:1;}to{transform:translateX(-60px);opacity:0;}}
+
+.q-title{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.25;}
+.q-sub{font-size:.9rem;color:var(--muted);margin-bottom:28px;}
+
+/* Slider question */
+.slider-wrap{padding:8px 0 0;}
+.slider-track{position:relative;margin-bottom:14px;}
+.quiz-slider{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--accent) 40%,rgba(45,38,34,.12) 40%);}
+.quiz-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--accent);box-shadow:0 2px 10px rgba(212,131,107,.4);cursor:pointer;transition:transform .2s;}
+.quiz-slider::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.quiz-slider::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;}
+.slider-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.slider-labels span{font-size:.78rem;color:var(--faint);}
+.slider-val{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1;}
+.slider-emojis{display:flex;justify-content:space-between;margin-top:10px;font-size:1.4rem;}
+
+/* Option cards */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+.opt-btn{
+  background:var(--white);border:2px solid var(--border);border-radius:var(--r-md);
+  padding:18px 14px;text-align:center;cursor:pointer;
+  transition:all .22s ease;font-size:.93rem;font-weight:500;color:var(--text);
+  display:flex;flex-direction:column;align-items:center;gap:7px;line-height:1.3;
+}
+.opt-btn:hover{border-color:var(--accent);background:var(--accent-ll);transform:translateY(-2px);}
+.opt-btn.chosen{border-color:var(--accent);background:var(--accent-l);color:var(--accent-d);}
+.opt-btn .oi{font-size:1.7rem;}
+.opt-btn.shake{animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* Quiz nav */
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;margin-top:32px;}
+.quiz-back-btn{background:none;border:none;color:var(--muted);font-size:.88rem;cursor:pointer;padding:8px 0;transition:color .2s;display:flex;align-items:center;gap:6px;}
+.quiz-back-btn:hover{color:var(--text);}
+.quiz-back-btn:disabled{opacity:.3;pointer-events:none;}
+.quiz-next-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);padding:13px 28px;font-size:.92rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .22s ease;}
+.quiz-next-btn:hover{background:var(--accent-d);transform:translateY(-1px);}
+
+/* Result */
+#q-result{text-align:center;}
+.result-type-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-l);border:1px solid rgba(212,131,107,.25);border-radius:50px;padding:8px 20px;font-size:.8rem;font-weight:600;color:var(--accent-d);margin-bottom:20px;}
+.result-type-badge .star{color:var(--accent);}
+#result-headline{font-size:1.9rem;color:var(--text);margin-bottom:14px;}
+#result-desc{max-width:420px;margin:0 auto 30px;font-size:1rem;line-height:1.75;}
+.result-privacy{font-size:.75rem;color:var(--faint);margin-top:14px;}
+.confetti-dot{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:confettiFall 1.6s ease forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(220px) rotate(360deg);opacity:0;}}
+
+/* ============================================================
+   ABOUT + TIMELINE
+============================================================ */
+#about{padding:var(--pad) 0;background:var(--bg);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-img{width:100%;aspect-ratio:3/4;border-radius:80px 20px 80px 20px;background:url('https://picsum.photos/seed/marcus-about/500/660') center/cover;box-shadow:var(--shadow-m);}
+.about-text{}
+.about-text p{margin-bottom:16px;}
+.about-text p:first-of-type{font-family:var(--serif);font-size:1.2rem;font-weight:400;font-style:italic;color:var(--text);opacity:.85;}
+
+/* Timeline */
+.timeline{margin-top:44px;position:relative;}
+.tl-track{position:relative;padding-left:40px;}
+.tl-line{position:absolute;left:11px;top:16px;bottom:16px;width:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.tl-line-fill{position:absolute;top:0;left:0;right:0;height:0%;background:linear-gradient(to bottom,var(--accent),var(--lav));transition:height 1.2s ease;border-radius:2px;}
+.tl-item{position:relative;margin-bottom:8px;cursor:pointer;}
+.tl-dot{position:absolute;left:-40px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--white);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;transform:scale(0);}
+.tl-dot.popped{transform:scale(1);}
+.tl-dot.active{border-color:var(--accent);background:var(--accent);}
+.tl-dot-inner{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s;}
+.tl-dot.active .tl-dot-inner{background:var(--white);}
+.tl-content{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 20px;transition:all .3s;}
+.tl-item:hover .tl-content,.tl-item.expanded .tl-content{border-color:rgba(212,131,107,.3);box-shadow:var(--shadow-s);}
+.tl-item.expanded .tl-dot{border-color:var(--accent);background:var(--accent);}
+.tl-item.expanded .tl-dot-inner{background:#fff;}
+.tl-head{display:flex;align-items:center;gap:12px;}
+.tl-year{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--accent);min-width:44px;}
+.tl-title{font-size:.95rem;font-weight:600;color:var(--text);}
+.tl-detail{font-size:.88rem;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:none;line-height:1.65;}
+.tl-item.expanded .tl-detail{display:block;}
+
+/* Credentials */
+.cred-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+.cred{display:inline-flex;align-items:center;gap:6px;background:var(--accent-l);border:1px solid rgba(212,131,107,.2);border-radius:50px;padding:5px 13px;font-size:.75rem;font-weight:600;color:var(--accent-d);}
+
+/* ============================================================
+   SERVICES — TABS
+============================================================ */
+#services{padding:var(--pad) 0;background:var(--bg-alt);}
+.svc-header{text-align:center;margin-bottom:52px;}
+.tab-bar{display:flex;align-items:center;justify-content:center;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:50px;padding:6px;max-width:480px;margin:0 auto 44px;position:relative;}
+.tab-btn{flex:1;background:none;border:none;border-radius:50px;padding:11px 20px;font-size:.88rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .25s ease;position:relative;white-space:nowrap;}
+.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(212,131,107,.3);}
+.tab-badge{background:var(--gold);color:var(--text);font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:50px;vertical-align:super;margin-left:4px;}
+.tab-panel{display:none;animation:tabFade .3s ease;}
+.tab-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+@keyframes tabFade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.tab-img{width:100%;aspect-ratio:4/3;border-radius:var(--r-lg);background-size:cover;background-position:center;}
+.tab-info .tab-name{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.tab-info .tab-desc{margin-bottom:24px;font-size:1rem;}
+.tab-price{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:4px;}
+.tab-price-note{font-size:.82rem;color:var(--muted);margin-bottom:24px;}
+.tab-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.tab-features li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);}
+.tab-features li::before{content:'✓';width:20px;height:20px;border-radius:50%;background:var(--accent-l);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;}
+
+/* ============================================================
+   TESTIMONIALS — FILTERABLE
+============================================================ */
+#stories{padding:var(--pad) 0;background:var(--bg);}
+.stories-header{text-align:center;margin-bottom:44px;}
+.filter-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:44px;}
+.filter-btn{background:var(--white);border:1.5px solid var(--border);border-radius:50px;padding:9px 20px;font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .22s ease;}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent-d);}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.s-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:28px;transition:all .3s ease;cursor:default;}
+.s-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);border-color:rgba(212,131,107,.18);}
+.s-card-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.s-avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:#fff;}
+.s-name{font-weight:600;font-size:.95rem;color:var(--text);}
+.s-role{font-size:.78rem;color:var(--muted);}
+.s-cat-tag{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:50px;display:inline-block;margin-top:4px;}
+.s-stars{color:#e2a84c;font-size:.8rem;letter-spacing:2px;margin-bottom:10px;}
+.s-quote{font-size:.93rem;color:var(--text);font-style:italic;line-height:1.65;}
+.s-result{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+.s-result strong{color:var(--accent-d);}
+
+/* ============================================================
+   PROCESS STEPPER
+============================================================ */
+#process{padding:var(--pad) 0;background:var(--bg-alt);}
+.process-header{text-align:center;margin-bottom:64px;}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:0;}
+.stepper::before{content:'';position:absolute;top:44px;left:12.5%;width:75%;height:2px;background:var(--border);z-index:0;}
+.step-line-fill{position:absolute;top:44px;left:12.5%;width:0%;height:2px;background:linear-gradient(90deg,var(--accent),var(--lav));z-index:1;transition:width 1.4s ease .2s;border-radius:1px;}
+.step{text-align:center;padding:0 20px;position:relative;z-index:2;}
+.step-circle{width:88px;height:88px;border-radius:50%;background:var(--white);border:2px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;transition:all .4s ease;cursor:pointer;}
+.step:hover .step-circle,.step.lit .step-circle{background:var(--accent);border-color:var(--accent);transform:scale(1.06);}
+.step-num{font-family:var(--serif);font-size:.75rem;font-weight:600;color:var(--faint);line-height:1;transition:color .3s;}
+.step-icon{font-size:1.5rem;margin-top:2px;}
+.step:hover .step-num,.step.lit .step-num{color:rgba(255,255,255,.7);}
+.step h3{font-size:1.05rem;color:var(--text);margin-bottom:8px;}
+.step p{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.step-detail{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-top:14px;font-size:.85rem;color:var(--muted);display:none;text-align:left;box-shadow:var(--shadow-s);}
+.step:hover .step-detail,.step.lit .step-detail{display:block;}
+
+/* ============================================================
+   LEAD MAGNET
+============================================================ */
+#freebie{padding:var(--pad) 0;background:linear-gradient(135deg,var(--lav-l) 0%,var(--accent-ll) 100%);}
+.freebie-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+/* CSS book mockup */
+.book-mockup{
+  width:200px;height:265px;margin:0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent-d));
+  border-radius:3px 12px 12px 3px;
+  box-shadow:-5px 0 0 -1px var(--accent-d),-10px 0 0 -2px #a05a44,10px 14px 36px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px;text-align:center;color:#fff;
+  animation:bookFloat 4.5s ease infinite;
+  position:relative;overflow:hidden;
+}
+.book-mockup::before{content:'';position:absolute;top:0;left:0;width:8px;height:100%;background:rgba(0,0,0,.18);border-radius:3px 0 0 3px;}
+@keyframes bookFloat{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-10px) rotate(0deg);}}
+.book-mockup .bk-icon{font-size:2rem;margin-bottom:10px;}
+.book-mockup .bk-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.book-mockup .bk-sub{font-size:.72rem;opacity:.8;letter-spacing:.06em;}
+.book-mockup .bk-line{width:30px;height:1.5px;background:rgba(255,255,255,.5);margin:10px auto;}
+.freebie-text h2{color:var(--text);margin-bottom:14px;}
+.freebie-text p{margin-bottom:28px;}
+.freebie-form{display:flex;flex-direction:column;gap:10px;max-width:420px;}
+.freebie-form .f-row{display:flex;gap:8px;}
+.freebie-form input{flex:1;padding:14px 18px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--sans);font-size:.95rem;color:var(--text);outline:none;transition:border-color .25s;}
+.freebie-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,131,107,.12);}
+.freebie-note{font-size:.75rem;color:var(--muted);}
+
+/* ============================================================
+   FAQ
+============================================================ */
+#faq{padding:var(--pad) 0;background:var(--bg);}
+.faq-header{text-align:center;margin-bottom:44px;}
+.faq-search-wrap{max-width:520px;margin:0 auto 36px;position:relative;}
+.faq-search{width:100%;padding:14px 18px 14px 48px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);font-family:var(--sans);font-size:.95rem;color:var(--text);outline:none;transition:border-color .25s;}
+.faq-search:focus{border-color:var(--accent);}
+.faq-search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:.9rem;pointer-events:none;}
+.faq-list{max-width:720px;margin:0 auto;}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden;transition:border-color .25s;}
+.faq-item.open{border-color:rgba(212,131,107,.3);}
+.faq-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;gap:14px;}
+.faq-trigger h3{font-size:.98rem;color:var(--text);font-weight:600;}
+.faq-icon{width:26px;height:26px;border-radius:50%;background:var(--accent-l);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:300;flex-shrink:0;transition:all .25s;}
+.faq-item.open .faq-icon{background:var(--accent);color:#fff;transform:rotate(45deg);}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .38s ease;}
+.faq-item.open .faq-body{max-height:400px;}
+.faq-inner{padding:0 24px 20px;font-size:.95rem;color:var(--muted);line-height:1.78;}
+
+/* ============================================================
+   FINAL CTA
+============================================================ */
+#cta{
+  padding:var(--pad) 0;
+  background:url('https://picsum.photos/seed/sunrise-room/1400/700') center/cover no-repeat;
+  position:relative;
+}
+#cta::before{content:'';position:absolute;inset:0;background:rgba(250,248,245,.88);}
+.cta-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.cta-text h2{color:var(--text);margin-bottom:14px;}
+.cta-text p{margin-bottom:32px;}
+.cta-contacts{display:flex;flex-direction:column;gap:14px;}
+.cta-contact{display:flex;align-items:center;gap:12px;}
+.cta-contact-icon{width:40px;height:40px;border-radius:var(--r-sm);background:var(--accent-l);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.cta-contact-label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.cta-contact-val{font-size:.95rem;color:var(--text);font-weight:500;}
+.cta-form-box{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:36px 34px;box-shadow:var(--shadow-m);}
+.cta-form-box h3{margin-bottom:6px;font-size:1.4rem;}
+.cta-sub{font-size:.88rem;color:var(--muted);margin-bottom:26px;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:13px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--sans);font-size:.94rem;color:var(--text);outline:none;transition:border-color .25s,box-shadow .25s;resize:none;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,131,107,.1);}
+.fg textarea{height:100px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-submit{width:100%;justify-content:center;margin-top:6px;}
+.form-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px;}
+.success-msg{display:none;text-align:center;padding:32px 16px;}
+.success-msg .si{font-size:2.4rem;margin-bottom:16px;}
+.success-msg h3{font-size:1.4rem;margin-bottom:8px;}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{background:var(--text);color:rgba(255,255,255,.65);padding:56px 0 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:26px;}
+.foot-brand .logo{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:12px;}
+.foot-brand .logo span{color:var(--accent);}
+.foot-brand p{font-size:.88rem;line-height:1.7;max-width:240px;}
+.foot-tagline{font-size:.8rem;font-style:italic;color:rgba(255,255,255,.35);margin-top:10px;}
+.foot-socials{display:flex;gap:8px;margin-top:20px;}
+.f-soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:12px;transition:all .25s;}
+.f-soc:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.foot-col h4{font-size:.73rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:16px;}
+.foot-col ul{display:flex;flex-direction:column;gap:9px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.55);transition:color .2s;}
+.foot-col ul a:hover{color:#fff;}
+.nl-form{display:flex;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);overflow:hidden;margin-top:4px;}
+.nl-form input{flex:1;background:rgba(255,255,255,.05);border:none;padding:11px 14px;font-family:var(--sans);font-size:.85rem;color:#fff;outline:none;}
+.nl-form input::placeholder{color:rgba(255,255,255,.28);}
+.nl-form button{background:var(--accent);border:none;padding:11px 16px;color:#fff;font-family:var(--sans);font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.nl-form button:hover{background:var(--accent-d);}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;}
+.foot-legal{display:flex;gap:16px;flex-wrap:wrap;}
+.foot-legal a{color:rgba(255,255,255,.35);transition:color .2s;}
+.foot-legal a:hover{color:rgba(255,255,255,.7);}
+.back-top{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);cursor:pointer;transition:all .25s;font-size:14px;}
+.back-top:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1024px){
+  .hero-grid,.about-grid,.freebie-grid,.cta-inner{grid-template-columns:1fr;gap:44px;}
+  .hero-img-wrap{max-width:480px;margin:0 auto;}
+  .tab-panel.active{grid-template-columns:1fr;}
+  .tab-img{max-height:280px;}
+  .stepper{grid-template-columns:repeat(2,1fr);gap:48px;}
+  .stepper::before,.step-line-fill{display:none;}
+  .stories-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  :root{--pad:72px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .mob-nav{display:flex;}
+  .mob-sticky{display:block;}
+  .stories-grid{grid-template-columns:1fr;}
+  .stepper{grid-template-columns:1fr;}
+  .quiz-box{padding:28px 22px;}
+  .opt-grid{grid-template-columns:1fr 1fr;}
+  .hero-stat-badge{right:-8px;}
+  .hero-float-badge{left:-8px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .foot-bottom{flex-direction:column;align-items:flex-start;}
+  .container{padding:0 20px;}
+  .tab-bar{max-width:100%;flex-direction:column;border-radius:var(--r-md);}
+  .tab-btn{text-align:center;}
+  .fg-row{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  h2{font-size:1.65rem;}
+  .trust-bar{justify-content:center;}
+  .t-div{display:none;}
+  .modal-card{border-radius:var(--r-md);}
+  .opt-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body class="modal-open">
+
+<!-- ================================================================
+     WELCOME MODAL
+================================================================ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Welcome from Marcus Reid">
+  <div class="modal-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="modal-card">
+    <!-- Video placeholder -->
+    <div class="modal-video" id="modal-video-area">
+      <button class="modal-video-skip" id="modal-skip-btn">Skip ✕</button>
+      <div class="modal-play-wrap" id="modal-play-area">
+        <button class="modal-play-btn" aria-label="Play welcome video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="5,3 20,12 5,21" fill="white"/></svg>
+        </button>
+        <p class="modal-video-label">Marcus Reid — Welcome Message</p>
+        <p class="modal-video-hint">▸ PLAY INTRO</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-divider"></div>
+      <h2>Welcome — I made this<br>space just for you.</h2>
+      <p>Watch my quick message, then take the free 2-minute clarity quiz. You might be surprised what you discover.</p>
+      <div class="modal-btns">
+        <a href="#hero" class="btn btn-primary" id="modal-explore-btn">Explore the Site</a>
+        <a href="#quiz" class="btn btn-outline" id="modal-quiz-btn">Take the Free Quiz ✦</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile nav overlay + drawer -->
+<div class="mob-overlay" id="mob-overlay"></div>
+<nav class="mob-nav" id="mob-nav">
+  <a href="#quiz"     onclick="closeNav()">Free Quiz</a>
+  <a href="#about"    onclick="closeNav()">About</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#stories"  onclick="closeNav()">Stories</a>
+  <a href="#process"  onclick="closeNav()">How It Works</a>
+  <a href="#faq"      onclick="closeNav()">FAQ</a>
+  <a href="#cta" class="btn btn-primary" style="justify-content:center;margin-top:12px;" onclick="closeNav()">Book Free Call</a>
+</nav>
+<div class="mob-sticky">
+  <a href="#cta" class="btn btn-primary">Book a Free Discovery Call</a>
+</div>
+
+<!-- ================================================================
+     NAV
+================================================================ -->
+<nav id="nav" aria-label="Main navigation">
+  <div class="container nav-wrap">
+    <a href="#hero" class="nav-logo">Marcus <span>Reid</span></a>
+    <div class="nav-links">
+      <a href="#quiz">Free Quiz</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#stories">Stories</a>
+      <a href="#process">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#cta" class="btn btn-primary nav-cta">Book a Free Call</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero" aria-labelledby="hero-h1">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow reveal"><span class="dot"></span> Now Welcoming New Clients</div>
+        <h1 class="hero-h1 reveal d1" id="hero-h1">Coaching That<br>Meets You <em>Where<br>You Are.</em></h1>
+        <p class="hero-sub reveal d2">Whether you're stuck, searching, or starting over — I'll help you find the clarity and confidence to take your next step forward.</p>
+        <div class="hero-btns reveal d3">
+          <a href="#cta" class="btn btn-primary btn-lg">Book a Free Call</a>
+          <a href="#process" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+        <div class="hero-trust reveal d4">
+          <div class="trust-item"><span class="trust-check">✓</span>ICF Certified Coach</div>
+          <div class="trust-item"><span class="trust-check">✓</span>600+ Clients</div>
+          <div class="trust-item"><span class="trust-check">✓</span>Online Worldwide</div>
+        </div>
+      </div>
+      <div class="hero-img-wrap reveal d2">
+        <div class="hero-img" role="img" aria-label="Marcus Reid, Life & Purpose Coach"></div>
+        <div class="hero-float-badge">
+          <div class="badge-icon">🎯</div>
+          <div class="badge-text"><strong>Free Session</strong><span>20-min discovery call</span></div>
+        </div>
+        <div class="hero-stat-badge">
+          <div class="n"><span class="count" data-count="97">0</span>%</div>
+          <div class="l">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     TRUST BAR
+================================================================ -->
+<section id="trust" aria-label="Key statistics">
+  <div class="container">
+    <div class="trust-bar">
+      <div class="t-stat reveal"><div class="n"><span class="count" data-count="600">0</span><span>+</span></div><p>Clients Guided</p></div>
+      <div class="t-div"></div>
+      <div class="t-stat reveal d1"><div class="n"><span class="count" data-count="9">0</span><span>+</span></div><p>Years Experience</p></div>
+      <div class="t-div"></div>
+      <div class="t-stat reveal d2"><div class="n"><span class="count" data-count="18">0</span><span>+</span></div><p>Countries Reached</p></div>
+      <div class="t-div"></div>
+      <div class="t-stat reveal d3"><div class="n"><span class="count" data-count="3200">0</span><span>+</span></div><p>Sessions Delivered</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     QUIZ
+================================================================ -->
+<section id="quiz" aria-labelledby="quiz-heading">
+  <div class="container">
+    <div class="quiz-header">
+      <span class="lbl reveal">Your Clarity Compass</span>
+      <h2 class="reveal d1" id="quiz-heading">Where Are You Right Now?</h2>
+      <p class="reveal d2">Take 2 minutes. Answer honestly. Receive a personalised insight about where you are — and what might help.</p>
+    </div>
+    <div class="quiz-box reveal d2">
+      <!-- Progress -->
+      <div class="quiz-prog-wrap" id="quiz-prog-wrap">
+        <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quiz-prog-fill"></div></div>
+        <div class="quiz-prog-label"><span id="quiz-step-num">Question 1 of 5</span><span id="quiz-step-pct">20%</span></div>
+      </div>
+      <!-- Stage -->
+      <div class="quiz-stage" id="quiz-stage">
+
+        <!-- Q1: Slider -->
+        <div class="q-panel active" id="q1">
+          <p class="q-title">How satisfied are you with your life right now?</p>
+          <p class="q-sub">Be honest — this is just for you. No judgment here.</p>
+          <div class="slider-wrap">
+            <div class="slider-track">
+              <input type="range" min="1" max="10" value="5" class="quiz-slider" id="q1-slider" aria-label="Life satisfaction 1-10"/>
+            </div>
+            <div class="slider-row">
+              <div class="slider-labels"><span>Not at all</span></div>
+              <div class="slider-val" id="q1-val">5</div>
+              <div class="slider-labels"><span>Completely</span></div>
+            </div>
+            <div class="slider-emojis"><span>😔</span><span>😐</span><span>😊</span></div>
+          </div>
+        </div>
+
+        <!-- Q2: Cards -->
+        <div class="q-panel" id="q2">
+          <p class="q-title">Which area needs the most attention?</p>
+          <p class="q-sub">Choose the one that feels most urgent right now.</p>
+          <div class="opt-grid" data-q="area">
+            <button class="opt-btn" data-value="Career &amp; Purpose"><span class="oi">💼</span>Career &amp; Purpose</button>
+            <button class="opt-btn" data-value="Relationships"><span class="oi">💛</span>Relationships</button>
+            <button class="opt-btn" data-value="Health &amp; Energy"><span class="oi">🌿</span>Health &amp; Energy</button>
+            <button class="opt-btn" data-value="Self-Confidence"><span class="oi">✨</span>Self-Confidence</button>
+          </div>
+        </div>
+
+        <!-- Q3: Cards -->
+        <div class="q-panel" id="q3">
+          <p class="q-title">What's your biggest obstacle right now?</p>
+          <p class="q-sub">Pick the one that resonates most deeply.</p>
+          <div class="opt-grid" data-q="obstacle">
+            <button class="opt-btn" data-value="Self-doubt"><span class="oi">🪞</span>Self-doubt</button>
+            <button class="opt-btn" data-value="Lack of direction"><span class="oi">🧭</span>Lack of direction</button>
+            <button class="opt-btn" data-value="Fear of change"><span class="oi">🌊</span>Fear of change</button>
+            <button class="opt-btn" data-value="Feeling stuck"><span class="oi">⏳</span>Feeling stuck</button>
+          </div>
+        </div>
+
+        <!-- Q4: Cards -->
+        <div class="q-panel" id="q4">
+          <p class="q-title">How long have you been feeling this way?</p>
+          <p class="q-sub">There's no right or wrong answer here.</p>
+          <div class="opt-grid" data-q="duration">
+            <button class="opt-btn" data-value="Less than 6 months"><span class="oi">🌱</span>Less than 6 months</button>
+            <button class="opt-btn" data-value="1–2 years"><span class="oi">📅</span>1–2 years</button>
+            <button class="opt-btn" data-value="3+ years"><span class="oi">🗓️</span>3+ years</button>
+            <button class="opt-btn" data-value="As long as I remember"><span class="oi">∞</span>As long as I remember</button>
+          </div>
+        </div>
+
+        <!-- Q5: Readiness -->
+        <div class="q-panel" id="q5">
+          <p class="q-title">How ready are you for change?</p>
+          <p class="q-sub">Be honest — your readiness shapes what we do next.</p>
+          <div class="opt-grid" data-q="readiness">
+            <button class="opt-btn" data-value="Just exploring"><span class="oi">👀</span>Just exploring</button>
+            <button class="opt-btn" data-value="Thinking about it"><span class="oi">💭</span>Thinking about it</button>
+            <button class="opt-btn" data-value="Ready now"><span class="oi">🚀</span>Ready now</button>
+            <button class="opt-btn" data-value="Desperate for it"><span class="oi">🔥</span>Desperate for it</button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="q-panel" id="q-result">
+          <div style="text-align:center;">
+            <div class="result-type-badge"><span class="star">✦</span><span id="result-type-label">Your Result</span></div>
+            <h3 id="result-headline" style="font-size:1.8rem;color:var(--text);margin-bottom:12px;"></h3>
+            <p id="result-desc" style="max-width:430px;margin:0 auto 28px;"></p>
+            <a href="#cta" class="btn btn-primary btn-lg" id="result-cta-btn" onclick="dismissModal()">Book Your Free Call →</a>
+            <p class="result-privacy">100% private. Your answers are never stored or shared.</p>
+          </div>
+        </div>
+
+      </div><!-- /quiz-stage -->
+
+      <!-- Quiz nav -->
+      <div class="quiz-footer" id="quiz-footer">
+        <button class="quiz-back-btn" id="quiz-back" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15,18 9,12 15,6"/></svg>Back
+        </button>
+        <button class="quiz-next-btn" id="quiz-next">
+          Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,6 15,12 9,18"/></svg>
+        </button>
+      </div>
+    </div><!-- /quiz-box -->
+  </div>
+</section>
+
+<!-- ================================================================
+     ABOUT + TIMELINE
+================================================================ -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal" role="img" aria-label="Marcus Reid in a natural setting"></div>
+      <div class="about-text">
+        <span class="lbl reveal">Your Guide</span>
+        <h2 class="reveal d1" id="about-heading">I know what it's like to have all the answers — except the ones that matter.</h2>
+        <p class="reveal d2">"I spent 12 years climbing a corporate ladder in financial consulting. Good salary. Great title. Zero soul. At 38, I looked at my life and couldn't recognise the person living it."</p>
+        <p class="reveal d3">A painful but honest breakdown led me to coaching — first as a client, then as a practitioner. I trained for three years, left consulting for good, and built a practice grounded in one core truth: direction doesn't come from doing more, it comes from getting clearer.</p>
+        <p class="reveal d4">I've now worked with 600+ people across 18 countries — from burnt-out executives to stay-at-home parents rediscovering themselves. Wherever you are, there is a way forward.</p>
+
+        <!-- Timeline -->
+        <div class="timeline reveal d3">
+          <div class="tl-track" id="tl-track">
+            <div class="tl-line"><div class="tl-line-fill" id="tl-line-fill"></div></div>
+            <div class="tl-item" data-detail="After 12 years in financial consulting, I resigned with no plan — only a deep knowing that I couldn't continue." tabindex="0" role="button">
+              <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+              <div class="tl-content">
+                <div class="tl-head"><span class="tl-year">2014</span><span class="tl-title">Left Corporate Life</span></div>
+                <div class="tl-detail"></div>
+              </div>
+            </div>
+            <div class="tl-item" data-detail="In the discomfort of uncertainty, I found coaching — both as a client and, eventually, a calling. Everything shifted." tabindex="0" role="button">
+              <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+              <div class="tl-content">
+                <div class="tl-head"><span class="tl-year">2015</span><span class="tl-title">Discovered Coaching</span></div>
+                <div class="tl-detail"></div>
+              </div>
+            </div>
+            <div class="tl-item" data-detail="After three years of rigorous training, I received ICF certification and opened my private practice. The first client changed me as much as I changed them." tabindex="0" role="button">
+              <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+              <div class="tl-content">
+                <div class="tl-head"><span class="tl-year">2017</span><span class="tl-title">ICF Certified & Launched</span></div>
+                <div class="tl-detail"></div>
+              </div>
+            </div>
+            <div class="tl-item" data-detail="Launched the Inner Circle group program; reached 200+ client milestones and expanded to serve clients across 18+ countries." tabindex="0" role="button">
+              <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+              <div class="tl-content">
+                <div class="tl-head"><span class="tl-year">2020</span><span class="tl-title">Group Program Launched</span></div>
+                <div class="tl-detail"></div>
+              </div>
+            </div>
+            <div class="tl-item" data-detail="600+ lives transformed. Ongoing. Every client reminds me why I made the leap." tabindex="0" role="button">
+              <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+              <div class="tl-content">
+                <div class="tl-head"><span class="tl-year">2024</span><span class="tl-title">600+ Lives Transformed</span></div>
+                <div class="tl-detail"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cred-badges reveal d4">
+          <span class="cred">⭐ ICF Accredited (ACC)</span>
+          <span class="cred">⭐ NLP Practitioner</span>
+          <span class="cred">⭐ Positive Psychology (Penn)</span>
+          <span class="cred">⭐ BA Psychology, UofT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERVICES — TABS
+================================================================ -->
+<section id="services" aria-labelledby="svc-heading">
+  <div class="container">
+    <div class="svc-header">
+      <span class="lbl reveal">What I Offer</span>
+      <h2 class="reveal d1" id="svc-heading">Choose Your Path Forward</h2>
+      <p class="reveal d2" style="max-width:500px;margin:0 auto;">Three ways to work together — each one built for a different need, pace, and depth of commitment.</p>
+    </div>
+
+    <div class="tab-bar reveal d2" role="tablist">
+      <button class="tab-btn active" data-tab="coaching" role="tab" aria-selected="true">1:1 Coaching <span class="tab-badge">Popular</span></button>
+      <button class="tab-btn" data-tab="group" role="tab" aria-selected="false">Group Program</button>
+      <button class="tab-btn" data-tab="course" role="tab" aria-selected="false">Online Course</button>
+    </div>
+
+    <!-- Tab: 1:1 Coaching -->
+    <div class="tab-panel active" id="tab-coaching">
+      <div class="tab-img" style="background:url('https://picsum.photos/seed/coaching-session/600/450') center/cover;" role="img" aria-label="1:1 coaching session"></div>
+      <div class="tab-info">
+        <div class="tab-name">The 8-Week Journey</div>
+        <p class="tab-desc">A deep, personalised 8-week 1:1 coaching engagement designed to break through your specific blocks and build a life you're genuinely excited to live.</p>
+        <div class="tab-price">$1,297</div>
+        <div class="tab-price-note">/ 8-week program &nbsp;·&nbsp; Payment plan available</div>
+        <ul class="tab-features">
+          <li>8 × 60-minute weekly 1:1 video sessions</li>
+          <li>Private Voxer support (Mon–Fri)</li>
+          <li>Weekly reflection workbooks</li>
+          <li>Personalised action roadmap</li>
+          <li>30-day post-program check-in</li>
+          <li>Lifetime access to resource library</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary btn-lg">Apply for This Program</a>
+      </div>
+    </div>
+
+    <!-- Tab: Group Program -->
+    <div class="tab-panel" id="tab-group">
+      <div class="tab-img" style="background:url('https://picsum.photos/seed/group-coaching/600/450') center/cover;" role="img" aria-label="Group coaching program"></div>
+      <div class="tab-info">
+        <div class="tab-name">Inner Circle</div>
+        <p class="tab-desc">A 6-week cohort program for people who thrive in community. Grow alongside others on the same journey, with weekly group coaching and shared accountability.</p>
+        <div class="tab-price">$497</div>
+        <div class="tab-price-note">/ 6-week cohort &nbsp;·&nbsp; Limited to 12 participants</div>
+        <ul class="tab-features">
+          <li>6 × 90-minute weekly group calls</li>
+          <li>Private group community (Slack)</li>
+          <li>Weekly prompts & practices</li>
+          <li>Peer accountability partnerships</li>
+          <li>2 × 30-minute 1:1 touchpoint calls</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary btn-lg">Join the Next Cohort</a>
+      </div>
+    </div>
+
+    <!-- Tab: Online Course -->
+    <div class="tab-panel" id="tab-course">
+      <div class="tab-img" style="background:url('https://picsum.photos/seed/self-paced-course/600/450') center/cover;" role="img" aria-label="Online self-paced course"></div>
+      <div class="tab-info">
+        <div class="tab-name">Find Your North Star</div>
+        <p class="tab-desc">A self-paced 6-module online course that guides you from confusion to clarity — at your own pace, in your own time, on any device.</p>
+        <div class="tab-price">$147</div>
+        <div class="tab-price-note">/ lifetime access &nbsp;·&nbsp; Start immediately</div>
+        <ul class="tab-features">
+          <li>6 in-depth video modules</li>
+          <li>Downloadable workbooks & exercises</li>
+          <li>Private community access</li>
+          <li>Lifetime access + all future updates</li>
+          <li>Certificate of completion</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary btn-lg">Enrol Today</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     TESTIMONIALS — FILTERABLE
+================================================================ -->
+<section id="stories" aria-labelledby="stories-heading">
+  <div class="container">
+    <div class="stories-header">
+      <span class="lbl reveal">Real Results</span>
+      <h2 class="reveal d1" id="stories-heading">Transformation Stories</h2>
+      <p class="reveal d2" style="max-width:480px;margin:0 auto;">Filter by the area that matters most to you right now.</p>
+    </div>
+    <div class="filter-bar reveal d2" role="group" aria-label="Filter testimonials">
+      <button class="filter-btn active" data-filter="all">All Stories</button>
+      <button class="filter-btn" data-filter="career">Career</button>
+      <button class="filter-btn" data-filter="confidence">Confidence</button>
+      <button class="filter-btn" data-filter="relationships">Relationships</button>
+    </div>
+    <div class="stories-grid" id="stories-grid">
+
+      <div class="s-card reveal" data-category="career">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#d4836b,#b86a54);">A</div>
+          <div>
+            <div class="s-name">Alex T.</div>
+            <div class="s-role">Strategy Consultant → Agency Founder</div>
+            <span class="s-cat-tag" style="background:var(--accent-l);color:var(--accent-d);">Career</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"I'd been in the wrong industry for a decade. Marcus didn't tell me what to do — he helped me see what I already knew but was too scared to admit. Six months later I run my own agency."</p>
+        <div class="s-result">→ <strong>Left corporate, launched agency in 4 months</strong></div>
+      </div>
+
+      <div class="s-card reveal d1" data-category="career">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#9b8ec4,#7060a0);">N</div>
+          <div>
+            <div class="s-name">Nadia P.</div>
+            <div class="s-role">Paralysed by indecision → Dream role accepted</div>
+            <span class="s-cat-tag" style="background:var(--accent-l);color:var(--accent-d);">Career</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"For three years I had a list of things I 'should' do and no ability to choose. Marcus helped me understand the fear behind the inaction. Once I saw it, the decision was easy."</p>
+        <div class="s-result">→ <strong>Accepted dream role within 10 weeks</strong></div>
+      </div>
+
+      <div class="s-card reveal d2" data-category="confidence">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#6bb0d4,#3a7090);">R</div>
+          <div>
+            <div class="s-name">Ryan K.</div>
+            <div class="s-role">Software Lead, Toronto</div>
+            <span class="s-cat-tag" style="background:var(--lav-l);color:var(--lav);">Confidence</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"Imposter syndrome had followed me my entire career. I kept waiting to feel 'ready.' Marcus helped me realise that waiting is the trap. I stopped waiting. Things changed fast."</p>
+        <div class="s-result">→ <strong>Led first major product launch; team of 14</strong></div>
+      </div>
+
+      <div class="s-card reveal d3" data-category="confidence">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#d4b896,#a07840);">J</div>
+          <div>
+            <div class="s-name">Jade M.</div>
+            <div class="s-role">Marketing Manager, London</div>
+            <span class="s-cat-tag" style="background:var(--lav-l);color:var(--lav);">Confidence</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"I was invisible in meetings. I had the ideas but couldn't find my voice. Working with Marcus, I learned my voice was always there — I'd just been taught it wasn't worth hearing. I got promoted 6 months later."</p>
+        <div class="s-result">→ <strong>Promoted to Senior Manager within 6 months</strong></div>
+      </div>
+
+      <div class="s-card reveal" data-category="relationships">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#7dc48c,#3a7050);">S</div>
+          <div>
+            <div class="s-name">Sam L.</div>
+            <div class="s-role">Divorced Father of Two, Vancouver</div>
+            <span class="s-cat-tag" style="background:var(--gold-l);color:#7a5a30;">Relationships</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"After my divorce I had no idea who I was outside of the relationship. Marcus helped me reconnect with myself first. From that place, everything — including how I show up for my kids — improved."</p>
+        <div class="s-result">→ <strong>Rebuilt self, now in a healthy new relationship</strong></div>
+      </div>
+
+      <div class="s-card reveal d1" data-category="relationships">
+        <div class="s-card-top">
+          <div class="s-avatar" style="background:linear-gradient(135deg,#d4836b,#7060a0);">P</div>
+          <div>
+            <div class="s-name">Priya D.</div>
+            <div class="s-role">Therapist, Melbourne</div>
+            <span class="s-cat-tag" style="background:var(--gold-l);color:#7a5a30;">Relationships</span>
+          </div>
+        </div>
+        <div class="s-stars">★★★★★</div>
+        <p class="s-quote">"Ironic that I help others with boundaries but struggled to set my own. Marcus held up a mirror I couldn't look away from. I set boundaries with my family for the first time in 40 years. The freedom is extraordinary."</p>
+        <div class="s-result">→ <strong>Transformed family dynamics within 3 months</strong></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PROCESS STEPPER
+================================================================ -->
+<section id="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="process-header">
+      <span class="lbl reveal">What To Expect</span>
+      <h2 class="reveal d1" id="process-heading">Four Steps to Your New Life</h2>
+      <p class="reveal d2" style="max-width:480px;margin:0 auto;">Every client journey is unique. But every transformation follows the same four simple stages.</p>
+    </div>
+    <div class="stepper reveal d2" id="stepper">
+      <div class="step-line-fill" id="step-line-fill"></div>
+      <div class="step" data-detail="A free, no-pressure 20-minute call to see if we're the right fit. You ask questions. I ask questions. We decide together.">
+        <div class="step-circle"><span class="step-num">STEP 1</span><span class="step-icon">📞</span></div>
+        <h3>Book</h3>
+        <p>Free discovery call. No commitment, no pressure.</p>
+        <div class="step-detail"></div>
+      </div>
+      <div class="step" data-detail="Before session two, I build your personalised coaching roadmap — based on your goals, your blocks, and your unique wiring.">
+        <div class="step-circle"><span class="step-num">STEP 2</span><span class="step-icon">🗺️</span></div>
+        <h3>Plan</h3>
+        <p>Your personalised coaching roadmap is designed.</p>
+        <div class="step-detail"></div>
+      </div>
+      <div class="step" data-detail="Weekly sessions, real accountability, and the occasional uncomfortable breakthrough. This is where the transformation actually happens.">
+        <div class="step-circle"><span class="step-num">STEP 3</span><span class="step-icon">⚡</span></div>
+        <h3>Work</h3>
+        <p>Sessions, accountability, and real breakthroughs.</p>
+        <div class="step-detail"></div>
+      </div>
+      <div class="step" data-detail="You leave the program not just with results but with a new relationship with yourself — one that keeps generating wins long after we stop working together.">
+        <div class="step-circle"><span class="step-num">STEP 4</span><span class="step-icon">🌟</span></div>
+        <h3>Thrive</h3>
+        <p>You live the life you were always meant to live.</p>
+        <div class="step-detail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     LEAD MAGNET
+================================================================ -->
+<section id="freebie" aria-labelledby="freebie-heading">
+  <div class="container">
+    <div class="freebie-grid">
+      <div style="display:flex;justify-content:center;" class="reveal">
+        <div class="book-mockup" role="img" aria-label="The 5-Day Clarity Reset — free resource by Marcus Reid">
+          <div class="bk-icon">✨</div>
+          <div class="bk-line"></div>
+          <div class="bk-title">The 5-Day Clarity Reset</div>
+          <div class="bk-sub">A FREE EMAIL SERIES</div>
+          <div class="bk-line"></div>
+          <div style="font-size:.7rem;opacity:.7;margin-top:6px;">BY MARCUS REID</div>
+        </div>
+      </div>
+      <div class="freebie-text">
+        <span class="lbl reveal">Free Resource</span>
+        <h2 class="reveal d1" id="freebie-heading">Start Your Clarity Journey — Free</h2>
+        <p class="reveal d2">Five days. Five short emails. Each one designed to help you cut through the noise and reconnect with what actually matters. No fluff, no filler.</p>
+        <form class="freebie-form reveal d3" id="freebie-form">
+          <div class="f-row">
+            <input type="text" placeholder="Your first name" id="fb-name" required aria-label="First name"/>
+            <input type="email" placeholder="your@email.com" id="fb-email" required aria-label="Email address"/>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+            Send Me the 5-Day Reset →
+          </button>
+          <p class="freebie-note">🔒 No spam. Unsubscribe anytime. Your details are private.</p>
+        </form>
+        <p id="freebie-success" style="display:none;color:var(--accent-d);font-weight:600;font-size:1rem;padding-top:16px;">🎉 You're in! Check your inbox — Day 1 is on its way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FAQ
+================================================================ -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-header">
+      <span class="lbl reveal">Common Questions</span>
+      <h2 class="reveal d1" id="faq-heading">Everything You Want to Know</h2>
+    </div>
+    <div class="faq-search-wrap reveal d2">
+      <span class="faq-search-icon">🔍</span>
+      <input type="search" class="faq-search" id="faq-search" placeholder="Search questions…" aria-label="Search FAQ"/>
+    </div>
+    <div class="faq-list reveal d3" id="faq-list">
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>What does a coaching session actually look like?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">Sessions are 60 minutes via Zoom. We start with a brief check-in, then work deeply on whatever is most alive for you. I use a combination of powerful questions, reflection exercises, and practical goal-setting. Every session ends with a clear, concrete next action you can take immediately.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>Is life coaching the same as therapy?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">No. Therapy focuses on healing psychological conditions and past trauma. Coaching is future-focused — we work from where you are now toward where you want to be. I'm not a therapist and don't diagnose or treat mental health conditions. If you're experiencing a crisis, I'll always refer you to the appropriate professional.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>How soon will I see results?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">Most clients feel a notable shift within the first 2–3 sessions. Deeper, lasting change typically takes 6–8 weeks of consistent work. That's why the 8-Week Journey is structured as it is — it gives us enough time to not just surface insights, but to build new habits and identity that stick.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>Do you offer payment plans?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">Yes. The 8-Week Journey can be split into 2 payments of $680. The Inner Circle group program can be paid in 2 instalments of $265. I believe cost should be a bridge, not a barrier. If you're genuinely committed but in a difficult financial situation, reach out — I hold a small number of sliding-scale spots each quarter.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>Are sessions online or in-person?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">All sessions are online via Zoom, which means I work with clients across the globe — from Toronto to Tokyo, Sydney to Stockholm. I'm based in Toronto (EST) and schedule flexibly across time zones. All you need is a quiet space and a good connection.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>What's your cancellation policy?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">I ask for 24 hours' notice to reschedule without charge. Cancellations with less than 24 hours' notice use up that session. I understand life happens and always handle genuine emergencies with compassion and common sense.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>Can I switch programs once I've started?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">Yes, with notice. If after a few sessions you feel a different program or format would serve you better, we'll have an honest conversation and find a solution. Your growth matters more than a rigid contract.</div></div></div>
+
+      <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><h3>Do you work with clients outside Canada?</h3><span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-inner">Absolutely — over 40% of my clients are international. I currently work with clients across North America, Europe, Australia, the UK, and the Middle East. If you're unsure whether your time zone works, just reach out and we'll figure it out together.</div></div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FINAL CTA
+================================================================ -->
+<section id="cta" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <span class="lbl reveal">Your Next Step</span>
+        <h2 class="reveal d1" id="cta-heading">You Don't Have to Figure This Out Alone.</h2>
+        <p class="reveal d2">The best moment to start was a year ago. The next best is right now. Book your free 20-minute discovery call — no pressure, just an honest conversation about what's possible for you.</p>
+        <div class="cta-contacts reveal d3">
+          <div class="cta-contact"><div class="cta-contact-icon">✉️</div><div><div class="cta-contact-label">Email</div><div class="cta-contact-val">hello@marcusreidcoaching.com</div></div></div>
+          <div class="cta-contact"><div class="cta-contact-icon">📞</div><div><div class="cta-contact-label">Phone / WhatsApp</div><div class="cta-contact-val">+1 (647) 291-5840</div></div></div>
+          <div class="cta-contact"><div class="cta-contact-icon">🕐</div><div><div class="cta-contact-label">Office Hours</div><div class="cta-contact-val">Mon–Fri, 9 am – 6 pm EST</div></div></div>
+        </div>
+      </div>
+      <div class="cta-form-box reveal d2">
+        <h3>Book Your Free Call</h3>
+        <p class="cta-sub">Fill in below — I'll reply within one business day.</p>
+        <form id="cta-form" novalidate>
+          <div class="fg-row">
+            <div class="fg"><label for="cf-first">First Name *</label><input type="text" id="cf-first" placeholder="Your name" required/></div>
+            <div class="fg"><label for="cf-email">Email *</label><input type="email" id="cf-email" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="fg">
+            <label for="cf-service">I'm interested in…</label>
+            <select id="cf-service"><option value="">Select a service</option><option>Free Discovery Call</option><option>8-Week Journey ($1,297)</option><option>Inner Circle Group ($497)</option><option>North Star Course ($147)</option><option>Not sure yet</option></select>
+          </div>
+          <div class="fg"><label for="cf-msg">What's your biggest challenge right now? *</label><textarea id="cf-msg" placeholder="Tell me what's going on…" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-submit">Send My Message →</button>
+          <p class="form-note">🔒 Private & confidential. No spam, ever.</p>
+        </form>
+        <div class="success-msg" id="cta-success">
+          <div class="si">🎉</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you — I'll be in touch within one business day. You just took the most important step.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-brand">
+        <div class="logo">Marcus <span>Reid</span></div>
+        <p>Certified Life & Purpose Coach helping you find the clarity and confidence to live the life you were always meant to live.</p>
+        <div class="foot-tagline">"Designed to help you find your way back to yourself."</div>
+        <div class="foot-socials">
+          <a href="#" class="f-soc" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="f-soc" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A5 5 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="f-soc" aria-label="YouTube"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Navigate</h4><ul><li><a href="#about">About Marcus</a></li><li><a href="#quiz">Free Quiz</a></li><li><a href="#services">Services</a></li><li><a href="#stories">Client Stories</a></li><li><a href="#process">How It Works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="foot-col"><h4>Services</h4><ul><li><a href="#services">8-Week Journey</a></li><li><a href="#services">Inner Circle Group</a></li><li><a href="#services">North Star Course</a></li><li><a href="#freebie">Free Clarity Reset</a></li><li><a href="#cta">Book Free Call</a></li></ul></div>
+      <div class="foot-col"><h4>Weekly Clarity</h4><p style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:12px;">One short, honest insight every week to help you live with more intention.</p><div class="nl-form"><input type="email" placeholder="your@email.com" aria-label="Newsletter email"/><button type="button" id="nl-btn">Join →</button></div><p style="font-size:.72rem;color:rgba(255,255,255,.28);margin-top:8px;">No spam. Unsubscribe anytime.</p></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 Marcus Reid Coaching. All rights reserved.</p>
+      <div class="foot-legal"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Imprint</a><a href="#">Cookie Settings</a></div>
+      <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ---- MODAL ---- */
+const modalOverlay = document.getElementById('modal-overlay');
+function dismissModal(scrollTo) {
+  localStorage.setItem('mr3_seen','1');
+  modalOverlay.classList.add('hiding');
+  document.body.classList.remove('modal-open');
+  setTimeout(() => modalOverlay.classList.add('gone'), 380);
+  if (scrollTo) setTimeout(() => document.querySelector(scrollTo)?.scrollIntoView({behavior:'smooth',block:'start'}), 420);
+}
+// Check localStorage
+if (localStorage.getItem('mr3_seen')) {
+  modalOverlay.classList.add('gone');
+  document.body.classList.remove('modal-open');
+} else {
+  // Auto-dismiss after 12s
+  setTimeout(() => { if (!modalOverlay.classList.contains('gone')) dismissModal(); }, 12000);
+}
+document.getElementById('modal-skip-btn').addEventListener('click', () => dismissModal());
+document.getElementById('modal-explore-btn').addEventListener('click', e => { e.preventDefault(); dismissModal(); });
+document.getElementById('modal-quiz-btn').addEventListener('click', e => { e.preventDefault(); dismissModal('#quiz'); });
+document.getElementById('modal-play-area').addEventListener('click', function() {
+  this.innerHTML = '<div style="color:rgba(255,255,255,.55);font-family:\'Plus Jakarta Sans\',sans-serif;font-size:.82rem;text-align:center;padding:28px;line-height:1.8;position:relative;z-index:1;"><div style="font-size:2rem;color:#d4836b;margin-bottom:8px;">▶</div><strong style="color:#fff;">Welcome Video</strong><br>Replace with &lt;video&gt; or YouTube iframe</div>';
+});
+
+/* ---- NAV ---- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), {passive:true});
+
+/* ---- HAMBURGER ---- */
+const ham = document.getElementById('hamburger');
+const mobNav = document.getElementById('mob-nav');
+const mobOvl = document.getElementById('mob-overlay');
+const openNav  = () => { ham.classList.add('open'); ham.setAttribute('aria-expanded','true'); mobNav.classList.add('open'); mobOvl.classList.add('show'); };
+window.closeNav = () => { ham.classList.remove('open'); ham.setAttribute('aria-expanded','false'); mobNav.classList.remove('open'); mobOvl.classList.remove('show'); };
+ham.addEventListener('click', () => ham.classList.contains('open') ? closeNav() : openNav());
+mobOvl.addEventListener('click', closeNav);
+
+/* ---- REVEAL ---- */
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ---- COUNT-UP ---- */
+function countUp(el, target, dur=1500) {
+  const start = performance.now();
+  const tick = now => {
+    const p = Math.min((now-start)/dur, 1);
+    const e = 1-Math.pow(1-p,3);
+    el.textContent = Math.floor(e*target);
+    if(p<1) requestAnimationFrame(tick); else el.textContent = target;
+  };
+  requestAnimationFrame(tick);
+}
+const co = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){countUp(e.target,+e.target.dataset.count);co.unobserve(e.target);}}), {threshold:.5});
+document.querySelectorAll('.count').forEach(el => co.observe(el));
+
+/* ---- QUIZ ---- */
+const quizState = {current:1, total:5, answers:{satisfaction:5, area:null, obstacle:null, duration:null, readiness:null}};
+
+// Slider
+const slider = document.getElementById('q1-slider');
+const sliderVal = document.getElementById('q1-val');
+function updateSlider(val) {
+  sliderVal.textContent = val;
+  const pct = ((val-1)/9)*100;
+  slider.style.background = `linear-gradient(to right,var(--accent) ${pct}%,rgba(45,38,34,.12) ${pct}%)`;
+  quizState.answers.satisfaction = +val;
+}
+slider.addEventListener('input', e => updateSlider(e.target.value));
+updateSlider(5);
+
+// Option cards
+document.querySelectorAll('.opt-grid').forEach(grid => {
+  grid.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      grid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('chosen'));
+      this.classList.add('chosen');
+      quizState.answers[grid.dataset.q] = this.dataset.value;
+    });
+  });
+});
+
+function updateProgress() {
+  const pct = (quizState.current/quizState.total)*100;
+  document.getElementById('quiz-prog-fill').style.width = pct+'%';
+  const isResult = quizState.current > quizState.total;
+  document.getElementById('quiz-step-num').textContent = isResult ? 'Your Result!' : `Question ${quizState.current} of ${quizState.total}`;
+  document.getElementById('quiz-step-pct').textContent = isResult ? '100%' : Math.round(pct)+'%';
+  document.getElementById('quiz-back').disabled = quizState.current <= 1;
+}
+
+function getResultData() {
+  const r = quizState.answers.readiness;
+  const a = quizState.answers.area || 'life';
+  if(r === 'Ready now' || r === 'Desperate for it') return {
+    type:'The Catalyst', headline:'You\'re primed and ready.',
+    desc:`You don't need more information — you need action. Your ${a.toLowerCase()} challenge is clear to you, and the right support will help you move fast. Let's start.`,
+    cta:'Book Your Free Call Now'
+  };
+  if(r === 'Thinking about it') return {
+    type:'The Seeker', headline:'You\'re circling the answer.',
+    desc:`Something in you already knows what needs to change — especially around ${a.toLowerCase()}. The right guide will help you stop circling and start moving. You're closer than you think.`,
+    cta:'Explore How I Can Help'
+  };
+  return {
+    type:'The Explorer', headline:'Something important is stirring.',
+    desc:`You're not sure what you want yet, but you know this version isn't it. That quiet restlessness? It's worth listening to. Let's have a conversation — no pressure.`,
+    cta:'Start the Conversation'
+  };
+}
+
+function showResult() {
+  const data = getResultData();
+  document.getElementById('result-type-label').textContent = data.type;
+  document.getElementById('result-headline').textContent = data.headline;
+  document.getElementById('result-desc').textContent = data.desc;
+  document.getElementById('result-cta-btn').textContent = data.cta+' →';
+  const resultPanel = document.getElementById('q-result');
+  resultPanel.classList.add('active','slide-in');
+  document.getElementById('quiz-footer').style.display = 'none';
+  document.getElementById('quiz-prog-wrap').querySelector('.quiz-prog-fill').style.width='100%';
+  document.getElementById('quiz-step-num').textContent = 'Your Result!';
+  document.getElementById('quiz-step-pct').textContent = '100%';
+  // Confetti
+  const box = document.querySelector('.quiz-box');
+  for(let i=0;i<16;i++){
+    const d = document.createElement('div');
+    d.className = 'confetti-dot';
+    d.style.cssText = `left:${Math.random()*100}%;top:${50+Math.random()*30}%;background:${['#d4836b','#9b8ec4','#d4b896','#7d9b76'][i%4]};position:absolute;animation-delay:${Math.random()*.4}s;`;
+    box.appendChild(d);
+    setTimeout(()=>d.remove(),1800);
+  }
+}
+
+function transitionTo(nextId) {
+  const currentPanel = document.querySelector('.q-panel.active');
+  if(!currentPanel) return;
+  currentPanel.classList.add('slide-out');
+  setTimeout(()=>{
+    currentPanel.classList.remove('active','slide-out');
+    const next = document.getElementById(nextId);
+    next.classList.add('active','slide-in');
+    setTimeout(()=>next.classList.remove('slide-in'),400);
+    updateProgress();
+  },300);
+}
+
+document.getElementById('quiz-next').addEventListener('click', () => {
+  const q = quizState.current;
+  // Validate card questions
+  if(q >= 2) {
+    const qKeys = ['','area','obstacle','duration','readiness'];
+    if(!quizState.answers[qKeys[q]]) {
+      document.querySelectorAll(`#q${q} .opt-btn`).forEach(b=>b.classList.add('shake'));
+      setTimeout(()=>document.querySelectorAll(`#q${q} .opt-btn`).forEach(b=>b.classList.remove('shake')),400);
+      return;
+    }
+  }
+  quizState.current++;
+  if(quizState.current > quizState.total) { showResult(); return; }
+  transitionTo(`q${quizState.current}`);
+});
+
+document.getElementById('quiz-back').addEventListener('click', () => {
+  if(quizState.current <= 1) return;
+  transitionTo(`q${quizState.current-1}`);
+  quizState.current--;
+  updateProgress();
+});
+
+/* ---- TIMELINE ---- */
+const tlObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting){
+      const fill = document.getElementById('tl-line-fill');
+      if(fill) fill.style.height='100%';
+      const dots = document.querySelectorAll('.tl-dot');
+      dots.forEach((d,i)=>setTimeout(()=>d.classList.add('popped'),i*180+300));
+      tlObs.disconnect();
+    }
+  });
+},{threshold:.3});
+const tlSection = document.querySelector('.timeline');
+if(tlSection) tlObs.observe(tlSection);
+
+document.querySelectorAll('.tl-item').forEach(item => {
+  const detail = item.querySelector('.tl-detail');
+  if(detail) detail.textContent = item.dataset.detail;
+  const toggle = () => {
+    const open = item.classList.contains('expanded');
+    document.querySelectorAll('.tl-item.expanded').forEach(i=>i.classList.remove('expanded'));
+    if(!open) item.classList.add('expanded');
+    item.querySelector('.tl-dot').classList.toggle('active',!open);
+  };
+  item.addEventListener('click', toggle);
+  item.addEventListener('keydown', e => (e.key==='Enter'||e.key===' ')&&toggle());
+});
+
+/* ---- SERVICE TABS ---- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active'); this.setAttribute('aria-selected','true');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---- TESTIMONIAL FILTER ---- */
+const cards = document.querySelectorAll('.s-card');
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    cards.forEach((c,i)=>{
+      const match = f==='all'||c.dataset.category===f;
+      c.style.transitionDelay=(i*.04)+'s';
+      if(match){c.style.removeProperty('display');requestAnimationFrame(()=>{c.style.opacity='1';c.style.transform='';});}
+      else{c.style.opacity='0';c.style.transform='scale(.95)';setTimeout(()=>{if(f!=='all')c.style.display='none';},280);}
+    });
+  });
+});
+
+/* ---- STEPPER line ---- */
+const stepObs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const fill = document.getElementById('step-line-fill');
+      if(fill){fill.style.width='75%';}
+      const steps = document.querySelectorAll('.step');
+      steps.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*300+200));
+      stepObs.disconnect();
+    }
+  });
+},{threshold:.3});
+const stepSection = document.getElementById('stepper');
+if(stepSection) stepObs.observe(stepSection);
+// Populate step details
+document.querySelectorAll('.step').forEach(s=>{
+  s.querySelector('.step-detail').textContent = s.dataset.detail;
+});
+
+/* ---- FREEBIE FORM ---- */
+document.getElementById('freebie-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=document.getElementById('fb-name').value.trim();
+  const em=document.getElementById('fb-email').value.trim();
+  if(!n||!em) return;
+  e.target.style.display='none';
+  document.getElementById('freebie-success').style.display='block';
+});
+
+/* ---- CTA FORM ---- */
+document.getElementById('cta-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const req=[...e.target.querySelectorAll('[required]')];
+  let ok=true;
+  req.forEach(f=>{f.style.borderColor=f.value.trim()?'':'rgba(200,80,80,.5)';if(!f.value.trim())ok=false;});
+  if(!ok)return;
+  e.target.style.display='none';
+  document.getElementById('cta-success').style.display='block';
+});
+
+/* ---- FAQ ---- */
+document.querySelectorAll('.faq-trigger').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-trigger').setAttribute('aria-expanded','false');});
+    if(!open){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  });
+});
+document.getElementById('faq-search').addEventListener('input',function(){
+  const q=this.value.toLowerCase();
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.style.display=!q||item.querySelector('h3').textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+
+/* ---- NEWSLETTER ---- */
+document.getElementById('nl-btn').addEventListener('click',function(){
+  const inp=this.previousElementSibling;
+  if(inp.value.includes('@')){this.textContent='✓';inp.value='You\'re in!';inp.disabled=true;}
+});
+
+/* ---- BACK TO TOP ---- */
+document.getElementById('back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---- SMOOTH SCROLL ---- */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
